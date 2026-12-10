@@ -1,0 +1,6 @@
+{
+  "name": "notHuman",
+  "description": "An experimental space for interactive builds, visual studies, and field notes exploring where machine precision meets organic life.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
