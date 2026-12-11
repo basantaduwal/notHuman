@@ -2,16 +2,6 @@ import React, { useRef } from 'react';
 import { motion, useMotionValue, useSpring } from 'motion/react';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
-interface MagneticButtonProps {
-  children: React.ReactNode;
-  className?: string;
-  onClick?: () => void;
-  href?: string;
-  strength?: number;
-  ariaLabel?: string;
-  type?: 'button' | 'submit' | 'reset';
-}
-
 export function MagneticButton({
   children,
   className = '',
@@ -20,8 +10,8 @@ export function MagneticButton({
   strength = 0.28,
   ariaLabel,
   type = 'button',
-}: MagneticButtonProps) {
-  const ref = useRef<HTMLDivElement>(null);
+}) {
+  const ref = useRef(null);
   const reducedMotion = useReducedMotion();
 
   const rawX = useMotionValue(0);
@@ -31,7 +21,7 @@ export function MagneticButton({
   const x = useSpring(rawX, springConfig);
   const y = useSpring(rawY, springConfig);
 
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+  const handlePointerMove = (e) => {
     if (reducedMotion || !ref.current || e.pointerType === 'touch') return;
     const rect = ref.current.getBoundingClientRect();
     const offsetX = e.clientX - (rect.left + rect.width / 2);

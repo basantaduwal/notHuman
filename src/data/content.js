@@ -1,47 +1,7 @@
-export type SpecimenVisualType =
-  | 'phyllotaxis'
-  | 'waveform'
-  | 'vascular'
-  | 'refraction'
-  | 'typography'
-  | 'resonance';
-
-export interface Specimen {
-  id: string;
-  index: string;
-  category: string;
-  title: string;
-  summary: string;
-  description: string;
-  observations: string[];
-  mediums: string[];
-  year: string;
-  visualType: SpecimenVisualType;
-  gridSpan: 'wide' | 'narrow' | 'half';
-  metrics: {
-    label: string;
-    value: string;
-  }[];
-  liveUrl: string;
-  sourceUrl: string;
-}
-
-export interface LabLog {
-  id: string;
-  index: string;
-  date: string;
-  readTime: string;
-  topic: string;
-  title: string;
-  excerpt: string;
-  body: string[];
-  epigraph: string;
-}
-
 /**
  * Hero artwork configuration.
- * Currently points to the attached local asset in /public/assets/aistudio/image_d322ef17.png.
- * To swap artwork, place a new file (e.g. /public/hero-figure.jpg) and update `src` below.
+ * Points to the attached local assets in /public/assets/aistudio/.
+ * To swap artwork, place new files inside /public and update `src` / `videoSrc` below.
  */
 export const HERO_ARTWORK = {
   src: '/assets/aistudio/image_d322ef17.png',
@@ -63,7 +23,7 @@ export const HERO_COPY = {
 export const MANIFESTO_TEXT =
   'We build systems with discipline, structure, and clean logic—but refuse to strip away beauty, curiosity, and feeling. notHuman is where rigid architecture lets something wild grow through the cracks.';
 
-export const SPECIMENS: Specimen[] = [
+export const SPECIMENS = [
   {
     id: 'specimen-01',
     index: 'SPECIMEN_01',
@@ -77,7 +37,7 @@ export const SPECIMENS: Specimen[] = [
       'Deterministic seed ensures identical structural bones across sessions while subtle wind-noise perturbs outer petal curvature.',
       'GPU-friendly polar projection maintains 60fps across 1,400+ active nodal primitives without frame drops.',
     ],
-    mediums: ['TypeScript', 'Canvas 2D', 'Polar Kinematics'],
+    mediums: ['JavaScript', 'Canvas 2D', 'Polar Kinematics'],
     year: '2026',
     visualType: 'phyllotaxis',
     gridSpan: 'wide',
@@ -216,7 +176,7 @@ export const SPECIMENS: Specimen[] = [
   },
 ];
 
-export const LAB_LOGS: LabLog[] = [
+export const LAB_LOGS = [
   {
     id: 'log-01',
     index: 'LOG_01',

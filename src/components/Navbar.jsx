@@ -3,10 +3,6 @@ import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { MagneticButton } from './MagneticButton';
 
-interface NavbarProps {
-  onNavigate: (sectionId: string) => void;
-}
-
 const NAV_ITEMS = [
   { label: 'Archive', target: 'archive' },
   { label: 'Philosophy', target: 'philosophy' },
@@ -14,7 +10,7 @@ const NAV_ITEMS = [
   { label: 'Terminal', target: 'terminal' },
 ];
 
-export function GeometricRoseEmblem({ className = 'w-5 h-5' }: { className?: string }) {
+export function GeometricRoseEmblem({ className = 'w-5 h-5' }) {
   return (
     <svg
       viewBox="0 0 32 32"
@@ -45,7 +41,7 @@ export function GeometricRoseEmblem({ className = 'w-5 h-5' }: { className?: str
   );
 }
 
-export function Navbar({ onNavigate }: NavbarProps) {
+export function Navbar({ onNavigate }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -58,7 +54,7 @@ export function Navbar({ onNavigate }: NavbarProps) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleNavClick = (target: string) => {
+  const handleNavClick = (target) => {
     setMobileOpen(false);
     onNavigate(target);
   };
@@ -73,7 +69,6 @@ export function Navbar({ onNavigate }: NavbarProps) {
         }`}
       >
         <div className="flex items-center justify-between gap-8">
-          {/* Zone 1: Brand wordmark + geometric rose emblem */}
           <a
             href="#hero"
             onClick={(e) => {
@@ -88,7 +83,6 @@ export function Navbar({ onNavigate }: NavbarProps) {
             </span>
           </a>
 
-          {/* Zone 2: Clean single-line navigation links */}
           <nav
             aria-label="Primary navigation"
             className="hidden md:flex items-center gap-8 text-sm font-medium text-[#C4AEB0]"
@@ -108,7 +102,6 @@ export function Navbar({ onNavigate }: NavbarProps) {
             ))}
           </nav>
 
-          {/* Zone 3: Primary action + mobile toggle */}
           <div className="flex items-center gap-3 shrink-0">
             <div className="hidden sm:block">
               <MagneticButton
@@ -132,7 +125,6 @@ export function Navbar({ onNavigate }: NavbarProps) {
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div

@@ -3,21 +3,17 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react';
-import { LAB_LOGS, LabLog } from '../data/content';
+import { LAB_LOGS } from '../data/content';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface LabLogsProps {
-  onModalChange?: (isOpen: boolean) => void;
-}
-
-export function LabLogs({ onModalChange }: LabLogsProps) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [activeLogIndex, setActiveLogIndex] = useState<number | null>(null);
+export function LabLogs({ onModalChange }) {
+  const sectionRef = useRef(null);
+  const [activeLogIndex, setActiveLogIndex] = useState(null);
   const reducedMotion = useReducedMotion();
 
-  const activeLog: LabLog | null =
+  const activeLog =
     activeLogIndex !== null ? LAB_LOGS[activeLogIndex] ?? null : null;
 
   useEffect(() => {
@@ -26,7 +22,7 @@ export function LabLogs({ onModalChange }: LabLogsProps) {
 
   useEffect(() => {
     if (!activeLog) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
+    const handleKeyDown = (e) => {
       if (e.key === 'Escape') setActiveLogIndex(null);
       if (e.key === 'ArrowRight') {
         setActiveLogIndex((prev) =>
@@ -72,7 +68,6 @@ export function LabLogs({ onModalChange }: LabLogsProps) {
       className="relative z-10 py-24 sm:py-32 border-t border-[#FFBEC3]/12 bg-[#0D0204]"
     >
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10">
-        {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
           <div>
             <p className="font-mono text-xs tracking-[0.2em] text-[#FF4757] uppercase">
@@ -87,7 +82,6 @@ export function LabLogs({ onModalChange }: LabLogsProps) {
           </p>
         </div>
 
-        {/* Interactive Editorial List */}
         <div className="border-t border-[#FFBEC3]/14">
           {LAB_LOGS.map((log, idx) => (
             <button
@@ -96,14 +90,12 @@ export function LabLogs({ onModalChange }: LabLogsProps) {
               onClick={() => setActiveLogIndex(idx)}
               className="lab-log-row group relative w-full text-left py-7 sm:py-9 border-b border-[#FFBEC3]/14 transition-colors hover:bg-[#1A0407]/45 px-2 sm:px-4 cursor-pointer"
             >
-              {/* Expanding Crimson Accent Line on Hover */}
               <span
                 aria-hidden="true"
                 className="absolute bottom-0 left-0 right-0 h-px bg-[#FF4757] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 ease-out"
               />
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-baseline">
-                {/* Monospace Date & Index */}
                 <div className="lg:col-span-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs tracking-[0.14em] text-[#C4AEB0]">
                   <span className="text-[#FF4757]">{log.index}</span>
                   <span aria-hidden="true" className="text-[#FFBEC3]/25">
@@ -112,7 +104,6 @@ export function LabLogs({ onModalChange }: LabLogsProps) {
                   <span>{log.date}</span>
                 </div>
 
-                {/* Title & Excerpt */}
                 <div className="lg:col-span-6">
                   <h3 className="font-display text-2xl sm:text-3xl font-medium text-[#F7F2F2] group-hover:text-white transition-colors">
                     {log.title}
@@ -122,7 +113,6 @@ export function LabLogs({ onModalChange }: LabLogsProps) {
                   </p>
                 </div>
 
-                {/* Topic, Read Time & Action */}
                 <div className="lg:col-span-3 flex items-center justify-between lg:justify-end gap-4 font-mono text-[11px] tracking-[0.14em] text-[#C4AEB0]">
                   <div className="flex items-center gap-2">
                     <span className="hidden sm:inline">{log.topic}</span>
@@ -141,7 +131,6 @@ export function LabLogs({ onModalChange }: LabLogsProps) {
         </div>
       </div>
 
-      {/* Modal Reader View — Preserves Exact Scroll Position */}
       <AnimatePresence>
         {activeLog && (
           <div
@@ -175,7 +164,6 @@ export function LabLogs({ onModalChange }: LabLogsProps) {
               }
               className="relative z-10 w-full max-w-3xl h-full sm:h-auto sm:max-h-[88vh] overflow-y-auto rounded-none sm:rounded-2xl bg-[#140407]/95 backdrop-blur-xl border border-[#FFBEC3]/18 shadow-[0_24px_80px_rgba(0,0,0,0.85)] p-6 sm:p-10"
             >
-              {/* Reader Top Bar */}
               <div className="flex items-center justify-between gap-4 pb-5 border-b border-[#FFBEC3]/14">
                 <div className="flex flex-wrap items-center gap-2 font-mono text-xs tracking-[0.14em] text-[#C4AEB0]">
                   <span className="text-[#FF4757]">{activeLog.index}</span>
@@ -199,7 +187,6 @@ export function LabLogs({ onModalChange }: LabLogsProps) {
                 </button>
               </div>
 
-              {/* Reader Content */}
               <div className="mt-8">
                 <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#C4AEB0]">
                   {activeLog.topic}
@@ -222,7 +209,6 @@ export function LabLogs({ onModalChange }: LabLogsProps) {
                 </div>
               </div>
 
-              {/* Reader Pagination */}
               <div className="mt-10 pt-5 border-t border-[#FFBEC3]/14 flex items-center justify-between gap-4">
                 <button
                   type="button"

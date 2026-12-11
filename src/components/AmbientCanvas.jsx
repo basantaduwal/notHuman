@@ -1,19 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
-interface Particle {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  radius: number;
-  alpha: number;
-  phase: number;
-  tint: 'crimson' | 'rose' | 'ivory';
-}
-
 export function AmbientCanvas() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const canvasRef = useRef(null);
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
@@ -35,9 +24,8 @@ export function AmbientCanvas() {
     };
 
     const particleCount = width < 768 ? 22 : 42;
-    const particles: Particle[] = Array.from({ length: particleCount }, (_, idx) => {
-      const tint: Particle['tint'] =
-        idx % 7 === 0 ? 'ivory' : idx % 3 === 0 ? 'rose' : 'crimson';
+    const particles = Array.from({ length: particleCount }, (_, idx) => {
+      const tint = idx % 7 === 0 ? 'ivory' : idx % 3 === 0 ? 'rose' : 'crimson';
       return {
         x: Math.random() * width,
         y: Math.random() * height,
@@ -61,21 +49,19 @@ export function AmbientCanvas() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    const handlePointerMove = (e: PointerEvent) => {
+    const handlePointerMove = (e) => {
       pointer.targetX = e.clientX;
       pointer.targetY = e.clientY;
     };
 
     resize();
 
-    const drawFrame = (time: number) => {
+    const drawFrame = (time) => {
       ctx.clearRect(0, 0, width, height);
 
-      // Smooth cursor bloom interpolation
       pointer.x += (pointer.targetX - pointer.x) * 0.045;
       pointer.y += (pointer.targetY - pointer.y) * 0.045;
 
-      // Soft organic crimson wave glow following pointer subtly
       const bloomRadius = Math.max(width, height) * 0.44;
       const bloom = ctx.createRadialGradient(
         pointer.x,
@@ -91,7 +77,6 @@ export function AmbientCanvas() {
       ctx.fillStyle = bloom;
       ctx.fillRect(0, 0, width, height);
 
-      // Slow organic ambient wave ribbon across lower atmosphere
       ctx.beginPath();
       const waveBaseY = height * 0.78;
       ctx.moveTo(0, height);
@@ -109,14 +94,12 @@ export function AmbientCanvas() {
       ctx.fillStyle = waveGrad;
       ctx.fill();
 
-      // Floating crimson dust motes
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         if (!reducedMotion) {
           p.x += p.vx + Math.sin(time * 0.0006 + p.phase) * 0.14;
           p.y += p.vy;
 
-          // Subtle cursor repulsion/drift
           const dx = p.x - pointer.x;
           const dy = p.y - pointer.y;
           const distSq = dx * dx + dy * dy;
@@ -157,7 +140,7 @@ export function AmbientCanvas() {
     if (reducedMotion) {
       drawFrame(0);
     } else {
-      const renderLoop = (time: number) => {
+      const renderLoop = (time) => {
         if (!document.hidden) {
           drawFrame(time);
         }

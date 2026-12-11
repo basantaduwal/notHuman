@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
-export function useReducedMotion(): boolean {
-  const [prefersReduced, setPrefersReduced] = useState<boolean>(() => {
+export function useReducedMotion() {
+  const [prefersReduced, setPrefersReduced] = useState(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
       return false;
     }
@@ -13,7 +13,7 @@ export function useReducedMotion(): boolean {
       return;
     }
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const handleChange = (event: MediaQueryListEvent) => {
+    const handleChange = (event) => {
       setPrefersReduced(event.matches);
     };
 

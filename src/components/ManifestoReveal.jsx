@@ -17,7 +17,7 @@ const EMPHASIS_WORDS = new Set([
 ]);
 
 export function ManifestoReveal() {
-  const sectionRef = useRef<HTMLElement>(null);
+  const sectionRef = useRef(null);
   const reducedMotion = useReducedMotion();
 
   const words = useMemo(() => MANIFESTO_TEXT.split(' '), []);
@@ -26,7 +26,7 @@ export function ManifestoReveal() {
     if (reducedMotion || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      const wordEls = gsap.utils.toArray<HTMLElement>('.manifesto-word');
+      const wordEls = gsap.utils.toArray('.manifesto-word');
       gsap.fromTo(
         wordEls,
         { opacity: 0.16 },
@@ -55,7 +55,6 @@ export function ManifestoReveal() {
     >
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Left Sticky Editorial Marker */}
           <div className="lg:col-span-3 lg:sticky lg:top-28">
             <p className="font-mono text-xs tracking-[0.2em] text-[#FF4757] uppercase">
               02 // THESIS
@@ -65,7 +64,6 @@ export function ManifestoReveal() {
             </p>
           </div>
 
-          {/* Right Scrubbed Word-by-Word Statement */}
           <div className="lg:col-span-9">
             <blockquote className="font-display font-normal text-[clamp(1.85rem,3.6vw,3.35rem)] leading-[1.24] tracking-[-0.015em] text-[#F7F2F2]">
               {words.map((word, index) => {

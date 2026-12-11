@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Specimen } from './data/content';
 import { useReducedMotion } from './hooks/useReducedMotion';
 import { AmbientCanvas } from './components/AmbientCanvas';
 import { Navbar } from './components/Navbar';
@@ -16,8 +15,8 @@ import { Footer } from './components/Footer';
 gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
-  const lenisRef = useRef<Lenis | null>(null);
-  const [selectedSpecimen, setSelectedSpecimen] = useState<Specimen | null>(null);
+  const lenisRef = useRef(null);
+  const [selectedSpecimen, setSelectedSpecimen] = useState(null);
   const [isLogModalOpen, setIsLogModalOpen] = useState(false);
   const reducedMotion = useReducedMotion();
 
@@ -37,7 +36,7 @@ export default function App() {
     lenisRef.current = lenis;
     lenis.on('scroll', ScrollTrigger.update);
 
-    const tick = (time: number) => {
+    const tick = (time) => {
       lenis.raf(time * 1000);
     };
 
@@ -51,7 +50,6 @@ export default function App() {
     };
   }, [reducedMotion]);
 
-  // Pause smooth scrolling when any modal/drawer is open
   useEffect(() => {
     const isModalOpen = selectedSpecimen !== null || isLogModalOpen;
     if (lenisRef.current) {
@@ -72,7 +70,7 @@ export default function App() {
   }, [selectedSpecimen, isLogModalOpen]);
 
   const handleNavigate = useCallback(
-    (sectionId: string) => {
+    (sectionId) => {
       const target = document.getElementById(sectionId);
       if (!target) return;
       if (lenisRef.current && !reducedMotion) {

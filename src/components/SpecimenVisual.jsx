@@ -1,20 +1,13 @@
 import React, { useMemo, useState } from 'react';
-import { SpecimenVisualType } from '../data/content';
-
-interface SpecimenVisualProps {
-  type: SpecimenVisualType;
-  interactive?: boolean;
-  className?: string;
-}
 
 export function SpecimenVisual({
   type,
   interactive = false,
   className = '',
-}: SpecimenVisualProps) {
+}) {
   const [pointer, setPointer] = useState({ x: 0.5, y: 0.5 });
 
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+  const handlePointerMove = (e) => {
     if (!interactive) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const x = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
@@ -43,7 +36,7 @@ export function SpecimenVisual({
     const phaseShift = interactive ? (pointer.x - 0.5) * 2.2 : 0;
 
     return Array.from({ length: layers }, (_, layerIdx) => {
-      const points: string[] = [];
+      const points = [];
       const freq = 0.022 + layerIdx * 0.004;
       const amp = 18 + layerIdx * 5 + ampShift * (layerIdx % 2 === 0 ? 1 : -0.6);
       for (let x = 0; x <= 360; x += 10) {
@@ -81,7 +74,6 @@ export function SpecimenVisual({
       onPointerLeave={() => interactive && setPointer({ x: 0.5, y: 0.5 })}
       className={`relative overflow-hidden bg-[#120305] border border-[#FFBEC3]/12 rounded-xl select-none ${className}`}
     >
-      {/* Subtle Blueprint Grid Overlay */}
       <div
         aria-hidden="true"
         className="absolute inset-0 opacity-25 pointer-events-none"
@@ -137,7 +129,6 @@ export function SpecimenVisual({
       {type === 'vascular' && (
         <svg viewBox="0 0 360 220" className="w-full h-full block" aria-hidden="true">
           <g strokeLinecap="round" fill="none">
-            {/* Orthogonal circuit trunks */}
             <path
               d="M40 190 L120 190 L150 160 L150 112"
               stroke="#C4AEB0"
@@ -156,7 +147,6 @@ export function SpecimenVisual({
               strokeOpacity="0.7"
               strokeWidth="1.8"
             />
-            {/* Organic branching rose capillaries */}
             <path
               d="M180 125 C178 96, 145 78, 122 52 C112 40, 102 36, 94 42"
               stroke="#FF4757"
@@ -182,7 +172,6 @@ export function SpecimenVisual({
               stroke="#FF4757"
               strokeWidth="1.6"
             />
-            {/* Terminal bloom nodes */}
             <circle cx="180" cy="30" r="4.5" fill="#FF4757" />
             <circle cx="94" cy="42" r="3.5" fill="#FF4757" />
             <circle cx="272" cy="44" r="3.5" fill="#FF4757" />

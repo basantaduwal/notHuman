@@ -9,19 +9,15 @@ import { MagneticButton } from './MagneticButton';
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface HeroProps {
-  onNavigate: (sectionId: string) => void;
-}
-
-export function Hero({ onNavigate }: HeroProps) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const artworkWrapRef = useRef<HTMLDivElement>(null);
-  const scrimLeftRef = useRef<HTMLDivElement>(null);
-  const diveVignetteRef = useRef<HTMLDivElement>(null);
-  const diveBlackoutRef = useRef<HTMLDivElement>(null);
-  const hudRef = useRef<HTMLDivElement>(null);
-  const foregroundRef = useRef<HTMLDivElement>(null);
-  const telemetryRef = useRef<HTMLDivElement>(null);
+export function Hero({ onNavigate }) {
+  const sectionRef = useRef(null);
+  const artworkWrapRef = useRef(null);
+  const scrimLeftRef = useRef(null);
+  const diveVignetteRef = useRef(null);
+  const diveBlackoutRef = useRef(null);
+  const hudRef = useRef(null);
+  const foregroundRef = useRef(null);
+  const telemetryRef = useRef(null);
   const [videoError, setVideoError] = useState(false);
   const [imageError, setImageError] = useState(false);
   const reducedMotion = useReducedMotion();
@@ -31,7 +27,7 @@ export function Hero({ onNavigate }: HeroProps) {
 
     const mm = gsap.matchMedia();
 
-    const buildTimeline = (origin: string, targetScale: number) => {
+    const buildTimeline = (origin, targetScale) => {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
@@ -44,7 +40,6 @@ export function Hero({ onNavigate }: HeroProps) {
         },
       });
 
-      // Clear foreground typography & HUD swiftly as dive starts
       if (foregroundRef.current) {
         tl.to(
           foregroundRef.current,
@@ -85,7 +80,6 @@ export function Hero({ onNavigate }: HeroProps) {
         );
       }
 
-      // Lift left scrim briefly so the visor & roses are visible before plunging into darkness
       if (scrimLeftRef.current) {
         tl.to(
           scrimLeftRef.current,
@@ -98,7 +92,6 @@ export function Hero({ onNavigate }: HeroProps) {
         );
       }
 
-      // Fast camera plunge straight inside the character's head
       if (artworkWrapRef.current) {
         tl.fromTo(
           artworkWrapRef.current,
@@ -116,7 +109,6 @@ export function Hero({ onNavigate }: HeroProps) {
           0
         );
 
-        // Darken the artwork itself as you enter close to the skull/visor
         tl.to(
           artworkWrapRef.current,
           {
@@ -128,7 +120,6 @@ export function Hero({ onNavigate }: HeroProps) {
         );
       }
 
-      // Tight dark tunnel vignette closing in as we get close
       if (diveVignetteRef.current) {
         tl.fromTo(
           diveVignetteRef.current,
@@ -142,7 +133,6 @@ export function Hero({ onNavigate }: HeroProps) {
         );
       }
 
-      // Full obsidian blackout at peak entry before releasing into Archive
       if (diveBlackoutRef.current) {
         tl.fromTo(
           diveBlackoutRef.current,
@@ -180,7 +170,6 @@ export function Hero({ onNavigate }: HeroProps) {
       ref={sectionRef}
       className="relative min-h-[100svh] w-full overflow-hidden bg-[#0D0204] flex flex-col justify-between pt-24 sm:pt-28 pb-7 sm:pb-9"
     >
-      {/* Background Crimson Radial Stage */}
       <div
         aria-hidden="true"
         className="absolute inset-0 z-0 pointer-events-none"
@@ -190,12 +179,19 @@ export function Hero({ onNavigate }: HeroProps) {
         }}
       />
 
-      {/* Right-anchored Hero Artwork with Scrubbed Dive into Head */}
       <div
         ref={artworkWrapRef}
-        className="absolute inset-0 z-0 pointer-events-none"
+        className="absolute inset-0 z-0 pointer-events-none will-change-transform"
       >
-        <div className="w-full h-full lg:translate-x-[11.5%]">
+        <div
+          className="w-full h-full lg:translate-x-[11.5%] transition-none"
+          style={{
+            WebkitMaskImage:
+              'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.65) 14%, black 28%)',
+            maskImage:
+              'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.65) 14%, black 28%)',
+          }}
+        >
           {!reducedMotion && !videoError ? (
             <video
               autoPlay
@@ -205,7 +201,7 @@ export function Hero({ onNavigate }: HeroProps) {
               poster={HERO_ARTWORK.src}
               aria-label={HERO_ARTWORK.alt}
               onError={() => setVideoError(true)}
-              className="w-full h-full object-cover object-[66%_20%] sm:object-[62%_center] lg:object-center opacity-95 sm:opacity-100"
+              className="w-full h-full object-cover object-[66%_20%] sm:object-[62%_center] lg:object-center opacity-90 sm:opacity-100"
             >
               <source src={HERO_ARTWORK.videoSrc} type="video/mp4" />
             </video>
@@ -215,7 +211,7 @@ export function Hero({ onNavigate }: HeroProps) {
               alt={HERO_ARTWORK.alt}
               referrerPolicy="no-referrer"
               onError={() => setImageError(true)}
-              className="w-full h-full object-cover object-[66%_20%] sm:object-[62%_center] lg:object-center opacity-95 sm:opacity-100"
+              className="w-full h-full object-cover object-[66%_20%] sm:object-[62%_center] lg:object-center opacity-90 sm:opacity-100"
             />
           ) : (
             <div className="w-full h-full flex items-center justify-end pr-12 bg-gradient-to-br from-[#1A0407] via-[#6E0D14]/40 to-[#0D0204]">
@@ -224,18 +220,13 @@ export function Hero({ onNavigate }: HeroProps) {
                   {HERO_ARTWORK.caption}
                 </span>
                 <p className="mt-3 text-sm text-[#C4AEB0]">
-                  Place hero-figure.jpg inside /public or verify media paths in src/data/content.ts.
+                  Place hero-figure.jpg inside /public or verify media paths in src/data/content.js.
                 </p>
               </div>
             </div>
           )}
         </div>
 
-        {/* Seamless Left-Edge Blend & Contrast Scrims */}
-        <div
-          aria-hidden="true"
-          className="hidden lg:block absolute inset-y-0 left-0 w-[34%] bg-gradient-to-r from-[#0D0204] via-[#0D0204]/90 to-transparent"
-        />
         <div
           ref={scrimLeftRef}
           aria-hidden="true"
@@ -247,7 +238,6 @@ export function Hero({ onNavigate }: HeroProps) {
         />
       </div>
 
-      {/* Interior Mind-Chamber Tunnel Vignette (darkens around the head as you approach) */}
       <div
         ref={diveVignetteRef}
         aria-hidden="true"
@@ -258,14 +248,12 @@ export function Hero({ onNavigate }: HeroProps) {
         }}
       />
 
-      {/* Deep Obsidian Interior Blackout at Peak Entry */}
       <div
         ref={diveBlackoutRef}
         aria-hidden="true"
         className="absolute inset-0 z-[6] pointer-events-none bg-[#0D0204] opacity-0"
       />
 
-      {/* Subtle Technical HUD Corner Ticks */}
       <div
         ref={hudRef}
         aria-hidden="true"
@@ -281,7 +269,6 @@ export function Hero({ onNavigate }: HeroProps) {
         </div>
       </div>
 
-      {/* Main Editorial Left Stage */}
       <div
         ref={foregroundRef}
         className="relative z-10 mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-10 my-auto py-10 sm:py-14 will-change-transform"
@@ -358,7 +345,6 @@ export function Hero({ onNavigate }: HeroProps) {
         </div>
       </div>
 
-      {/* Bottom Telemetry Strip */}
       <div
         ref={telemetryRef}
         className="relative z-10 mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-10"

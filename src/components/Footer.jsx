@@ -3,24 +3,18 @@ import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { GeometricRoseEmblem } from './Navbar';
 import { MagneticButton } from './MagneticButton';
 
-interface FooterProps {
-  onScrollTop: () => void;
-  onNavigate: (sectionId: string) => void;
-}
-
 const EXTERNAL_LINKS = [
   { label: 'GitHub', href: 'https://github.com', handle: '@nothuman-lab' },
   { label: 'X / Dispatch', href: 'https://x.com', handle: '@nothuman_sys' },
   { label: 'Email', href: 'mailto:hello@nothuman.studio', handle: 'hello@nothuman.studio' },
 ];
 
-export function Footer({ onScrollTop, onNavigate }: FooterProps) {
+export function Footer({ onScrollTop, onNavigate }) {
   return (
     <footer
       id="terminal"
       className="relative z-10 pt-24 sm:pt-32 pb-10 border-t border-[#FFBEC3]/14 bg-[#0D0204] overflow-hidden"
     >
-      {/* Subtle Crimson Ambient Uplight */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute bottom-0 inset-x-0 h-80 opacity-60"
@@ -31,7 +25,6 @@ export function Footer({ onScrollTop, onNavigate }: FooterProps) {
       />
 
       <div className="relative z-10 mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10">
-        {/* Top Terminal Header Row */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-14 border-b border-[#FFBEC3]/12">
           <div>
             <p className="font-mono text-xs tracking-[0.2em] text-[#FF4757] uppercase">
@@ -44,7 +37,6 @@ export function Footer({ onScrollTop, onNavigate }: FooterProps) {
           </div>
         </div>
 
-        {/* Middle Directory & Channels */}
         <div className="py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 border-b border-[#FFBEC3]/12">
           <div className="lg:col-span-5 space-y-3">
             <div className="inline-flex items-center gap-2.5 text-[#F7F2F2]">
@@ -104,7 +96,6 @@ export function Footer({ onScrollTop, onNavigate }: FooterProps) {
           </div>
         </div>
 
-        {/* Large Atmospheric Wordmark + Back to Top Row */}
         <div className="pt-12 pb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-8">
           <div className="font-display font-medium tracking-[-0.03em] leading-[0.88] text-[clamp(3.75rem,11vw,9.5rem)] text-[#F7F2F2] select-none">
             notHuman
@@ -125,7 +116,6 @@ export function Footer({ onScrollTop, onNavigate }: FooterProps) {
           </div>
         </div>
 
-        {/* Bottom Sign-off Line */}
         <div className="pt-6 border-t border-[#FFBEC3]/10 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] tracking-[0.16em] text-[#C4AEB0]/75">
           <span>© 2026 NOTHUMAN LABS. ALL RIGHTS RESERVED.</span>
           <span className="inline-flex items-center gap-2 text-[#C4AEB0]">

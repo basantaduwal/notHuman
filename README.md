@@ -21,7 +21,7 @@ An experimental web space for interactive builds, visual studies, and field note
 
 ## Tech Stack
 
-- **Framework**: React 19, TypeScript, Vite
+- **Framework**: React 19, JavaScript (JSX), Vite
 - **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`)
 - **Typography**: `Cormorant Garamond`, `Plus Jakarta Sans`, `JetBrains Mono`
 - **Animation & Scroll**: `lenis`, `gsap` (`ScrollTrigger`), `motion` (`motion/react`)
@@ -36,27 +36,27 @@ An experimental web space for interactive builds, visual studies, and field note
 │   └── assets/aistudio/          # Local hero video & image assets
 ├── src/
 │   ├── components/
-│   │   ├── AmbientCanvas.tsx     # Floating crimson dust motes & cursor bloom canvas
-│   │   ├── ArchiveGrid.tsx       # Filterable asymmetric bento grid with side-flow scroll
-│   │   ├── Footer.tsx            # Terminal sign-off, channels & magnetic back-to-top
-│   │   ├── Hero.tsx              # Video hero stage & pinned head-dive choreography
-│   │   ├── LabLogs.tsx           # Field notes list & modal reader
-│   │   ├── MagneticButton.tsx    # Spring-physics pointer magnetic wrapper
-│   │   ├── ManifestoReveal.tsx   # Scroll-scrubbed word-by-word thesis reveal
-│   │   ├── Navbar.tsx            # Transparent-to-glass floating header
-│   │   ├── SpecimenModal.tsx     # Interactive specimen detail drawer
-│   │   └── SpecimenVisual.tsx    # Procedural vector studies for each specimen
+│   │   ├── AmbientCanvas.jsx     # Floating crimson dust motes & cursor bloom canvas
+│   │   ├── ArchiveGrid.jsx       # Filterable asymmetric bento grid with side-flow scroll
+│   │   ├── Footer.jsx            # Terminal sign-off, channels & magnetic back-to-top
+│   │   ├── Hero.jsx              # Video hero stage & pinned head-dive choreography
+│   │   ├── LabLogs.jsx           # Field notes list & modal reader
+│   │   ├── MagneticButton.jsx    # Spring-physics pointer magnetic wrapper
+│   │   ├── ManifestoReveal.jsx   # Scroll-scrubbed word-by-word thesis reveal
+│   │   ├── Navbar.jsx            # Transparent-to-glass floating header
+│   │   ├── SpecimenModal.jsx     # Interactive specimen detail drawer
+│   │   └── SpecimenVisual.jsx    # Procedural vector studies for each specimen
 │   ├── data/
-│   │   └── content.ts            # Hero media config, specimens, manifesto, and lab logs
+│   │   └── content.js            # Hero media config, specimens, manifesto, and lab logs
 │   ├── hooks/
-│   │   └── useReducedMotion.ts   # prefers-reduced-motion observer
-│   ├── App.tsx                   # Lenis + GSAP ticker setup & layout assembly
+│   │   └── useReducedMotion.js   # prefers-reduced-motion observer
+│   ├── App.jsx                   # Lenis + GSAP ticker setup & layout assembly
 │   ├── index.css                 # Tailwind theme tokens, glass utilities & crimson scrollbar
-│   └── main.tsx
+│   └── main.jsx
 ├── index.html
 ├── metadata.json
 ├── package.json
-└── vite.config.ts
+└── vite.config.js
 ```
 
 ---
@@ -84,13 +84,13 @@ npm run dev
 | `npm run dev` | Starts the Vite dev server on `http://localhost:3000` |
 | `npm run build` | Builds the production bundle into `dist/` |
 | `npm run preview` | Serves the production build locally |
-| `npm run lint` | Runs TypeScript type-checking (`tsc --noEmit`) |
+| `npm run lint` | Runs syntax & project checks (`tsc --noEmit`) |
 
 ---
 
 ## Customization
 
-All editorial copy, hero media paths, archive specimens, and field notes live in [`src/data/content.ts`](./src/data/content.ts):
+All editorial copy, hero media paths, archive specimens, and field notes live in [`src/data/content.js`](./src/data/content.js):
 
 - **`HERO_ARTWORK`**: Update `videoSrc` and `src` (fallback/poster image) to swap hero visuals.
 - **`SPECIMENS`**: Add or edit interactive archive studies and metrics.
