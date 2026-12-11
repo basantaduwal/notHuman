@@ -34,7 +34,7 @@ export function Hero({ onNavigate }) {
           start: 'top top',
           end: '+=55%',
           pin: true,
-          scrub: 0.18,
+          scrub: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
@@ -103,6 +103,7 @@ export function Hero({ onNavigate }) {
           {
             scale: targetScale,
             transformOrigin: origin,
+            force3D: true,
             ease: 'power2.in',
             duration: 1,
           },
@@ -150,12 +151,12 @@ export function Hero({ onNavigate }) {
     };
 
     mm.add('(min-width: 1024px)', () => {
-      const tl = buildTimeline('65% 43.5%', 5.0);
+      const tl = buildTimeline('65% 43.5%', 3.8);
       return () => tl.kill();
     });
 
     mm.add('(max-width: 1023px)', () => {
-      const tl = buildTimeline('59% 33%', 4.2);
+      const tl = buildTimeline('59% 33%', 3.2);
       return () => tl.kill();
     });
 
@@ -183,15 +184,7 @@ export function Hero({ onNavigate }) {
         ref={artworkWrapRef}
         className="absolute inset-0 z-0 pointer-events-none will-change-transform"
       >
-        <div
-          className="w-full h-full lg:translate-x-[11.5%] transition-none"
-          style={{
-            WebkitMaskImage:
-              'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.65) 14%, black 28%)',
-            maskImage:
-              'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.65) 14%, black 28%)',
-          }}
-        >
+        <div className="w-full h-full lg:translate-x-[11.5%]">
           {!reducedMotion && !videoError ? (
             <video
               autoPlay
@@ -201,7 +194,7 @@ export function Hero({ onNavigate }) {
               poster={HERO_ARTWORK.src}
               aria-label={HERO_ARTWORK.alt}
               onError={() => setVideoError(true)}
-              className="w-full h-full object-cover object-[66%_20%] sm:object-[62%_center] lg:object-center opacity-90 sm:opacity-100"
+              className="w-full h-full object-cover object-[66%_20%] sm:object-[62%_center] lg:object-center opacity-95 sm:opacity-100"
             >
               <source src={HERO_ARTWORK.videoSrc} type="video/mp4" />
             </video>
@@ -211,7 +204,7 @@ export function Hero({ onNavigate }) {
               alt={HERO_ARTWORK.alt}
               referrerPolicy="no-referrer"
               onError={() => setImageError(true)}
-              className="w-full h-full object-cover object-[66%_20%] sm:object-[62%_center] lg:object-center opacity-90 sm:opacity-100"
+              className="w-full h-full object-cover object-[66%_20%] sm:object-[62%_center] lg:object-center opacity-95 sm:opacity-100"
             />
           ) : (
             <div className="w-full h-full flex items-center justify-end pr-12 bg-gradient-to-br from-[#1A0407] via-[#6E0D14]/40 to-[#0D0204]">
@@ -227,6 +220,10 @@ export function Hero({ onNavigate }) {
           )}
         </div>
 
+        <div
+          aria-hidden="true"
+          className="hidden lg:block absolute inset-y-0 left-0 w-[34%] bg-gradient-to-r from-[#0D0204] via-[#0D0204]/90 to-transparent"
+        />
         <div
           ref={scrimLeftRef}
           aria-hidden="true"

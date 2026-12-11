@@ -16,18 +16,20 @@ const FILTER_OPTIONS = [
 
 function SpecimenCard({ specimen, onSelect }) {
   const cardRef = useRef(null);
-  const [glowPos, setGlowPos] = useState({ x: 50, y: 50, active: false });
 
   const handlePointerMove = (e) => {
     if (!cardRef.current || e.pointerType === 'touch') return;
     const rect = cardRef.current.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width) * 100;
     const y = ((e.clientY - rect.top) / rect.height) * 100;
-    setGlowPos({ x, y, active: true });
+    cardRef.current.style.setProperty('--glow-x', `${x}%`);
+    cardRef.current.style.setProperty('--glow-y', `${y}%`);
+    cardRef.current.style.setProperty('--glow-opacity', '1');
   };
 
   const handlePointerLeave = () => {
-    setGlowPos((prev) => ({ ...prev, active: false }));
+    if (!cardRef.current) return;
+    cardRef.current.style.setProperty('--glow-opacity', '0');
   };
 
   const spanClass =
@@ -45,21 +47,27 @@ function SpecimenCard({ specimen, onSelect }) {
         onClick={() => onSelect(specimen)}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
+        style={{
+          '--glow-x': '50%',
+          '--glow-y': '50%',
+          '--glow-opacity': 0,
+        }}
         className="w-full h-full group relative text-left rounded-2xl glass-surface p-5 sm:p-6 transition-transform duration-300 ease-out hover:-translate-y-1 flex flex-col justify-between overflow-hidden cursor-pointer"
       >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 transition-opacity duration-300 rounded-2xl"
           style={{
-            opacity: glowPos.active ? 1 : 0,
-            background: `radial-gradient(520px circle at ${glowPos.x}% ${glowPos.y}%, rgba(255, 71, 87, 0.14), rgba(163, 22, 33, 0.06) 40%, transparent 70%)`,
+            opacity: 'var(--glow-opacity)',
+            background:
+              'radial-gradient(520px circle at var(--glow-x) var(--glow-y), rgba(255, 71, 87, 0.14), rgba(163, 22, 33, 0.06) 40%, transparent 70%)',
           }}
         />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 transition-opacity duration-300 rounded-2xl"
           style={{
-            opacity: glowPos.active ? 1 : 0,
+            opacity: 'var(--glow-opacity)',
             boxShadow: 'inset 0 0 0 1px rgba(255, 71, 87, 0.35)',
           }}
         />
@@ -145,12 +153,13 @@ export function ArchiveGrid({ onSelectSpecimen }) {
           {
             x: 0,
             opacity: 1,
-            ease: 'power3.out',
+            force3D: true,
+            ease: 'power2.out',
             scrollTrigger: {
               trigger: card,
               start: 'top 95%',
-              end: 'top 60%',
-              scrub: 0.75,
+              end: 'top 62%',
+              scrub: true,
               invalidateOnRefresh: true,
             },
           }

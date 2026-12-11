@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import Lenis from 'lenis';
+import { ReactLenis, useLenis } from 'lenis/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useReducedMotion } from './hooks/useReducedMotion';
@@ -14,49 +14,22 @@ import { Footer } from './components/Footer';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function App() {
-  const lenisRef = useRef(null);
+function AppContent() {
   const [selectedSpecimen, setSelectedSpecimen] = useState(null);
   const [isLogModalOpen, setIsLogModalOpen] = useState(false);
   const reducedMotion = useReducedMotion();
 
-  useEffect(() => {
-    if (reducedMotion) {
-      ScrollTrigger.refresh();
-      return;
-    }
-
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      touchMultiplier: 1.5,
-    });
-
-    lenisRef.current = lenis;
-    lenis.on('scroll', ScrollTrigger.update);
-
-    const tick = (time) => {
-      lenis.raf(time * 1000);
-    };
-
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-
-    return () => {
-      gsap.ticker.remove(tick);
-      lenis.destroy();
-      lenisRef.current = null;
-    };
-  }, [reducedMotion]);
+  const lenis = useLenis(() => {
+    ScrollTrigger.update();
+  });
 
   useEffect(() => {
     const isModalOpen = selectedSpecimen !== null || isLogModalOpen;
-    if (lenisRef.current) {
+    if (lenis) {
       if (isModalOpen) {
-        lenisRef.current.stop();
+        lenis.stop();
       } else {
-        lenisRef.current.start();
+        lenis.start();
       }
     }
     if (isModalOpen) {
@@ -67,28 +40,28 @@ export default function App() {
     return () => {
       document.body.style.overflow = '';
     };
-  }, [selectedSpecimen, isLogModalOpen]);
+  }, [lenis, selectedSpecimen, isLogModalOpen]);
 
   const handleNavigate = useCallback(
     (sectionId) => {
       const target = document.getElementById(sectionId);
       if (!target) return;
-      if (lenisRef.current && !reducedMotion) {
-        lenisRef.current.scrollTo(target, { offset: -12 });
+      if (lenis && !reducedMotion) {
+        lenis.scrollTo(target, { offset: -12 });
       } else {
         target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
       }
     },
-    [reducedMotion]
+    [lenis, reducedMotion]
   );
 
   const handleScrollTop = useCallback(() => {
-    if (lenisRef.current && !reducedMotion) {
-      lenisRef.current.scrollTo(0);
+    if (lenis && !reducedMotion) {
+      lenis.scrollTo(0);
     } else {
       window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
     }
-  }, [reducedMotion]);
+  }, [lenis, reducedMotion]);
 
   return (
     <div className="relative min-h-screen bg-[#0D0204] text-[#F7F2F2]">
@@ -109,5 +82,44 @@ export default function App() {
         onClose={() => setSelectedSpecimen(null)}
       />
     </div>
+  );
+}
+
+export default function App() {
+  const lenisRef = useRef(null);
+  const reducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (reducedMotion) {
+      ScrollTrigger.refresh();
+      return;
+    }
+
+    const update = (time) => {
+      lenisRef.current?.lenis?.raf(time * 1000);
+    };
+
+    gsap.ticker.add(update);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(update);
+    };
+  }, [reducedMotion]);
+
+  return (
+    <ReactLenis
+      root
+      ref={lenisRef}
+      options={{
+        autoRaf: false,
+        lerp: reducedMotion ? 1 : 0.1,
+        smoothWheel: !reducedMotion,
+        wheelMultiplier: 1.05,
+        touchMultiplier: 1.5,
+      }}
+    >
+      <AppContent />
+    </ReactLenis>
   );
 }

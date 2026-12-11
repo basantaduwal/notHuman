@@ -3,6 +3,7 @@ import { useReducedMotion } from '../hooks/useReducedMotion';
 
 export function AmbientCanvas() {
   const canvasRef = useRef(null);
+  const bloomRef = useRef(null);
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
@@ -14,25 +15,26 @@ export function AmbientCanvas() {
     let animationFrameId = 0;
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.25);
 
     const pointer = {
-      x: width * 0.65,
-      y: height * 0.42,
-      targetX: width * 0.65,
-      targetY: height * 0.42,
+      x: width * 0.5,
+      y: height * 0.5,
+      targetX: width * 0.5,
+      targetY: height * 0.5,
+      visible: false,
     };
 
-    const particleCount = width < 768 ? 22 : 42;
+    const particleCount = width < 768 ? 16 : 30;
     const particles = Array.from({ length: particleCount }, (_, idx) => {
       const tint = idx % 7 === 0 ? 'ivory' : idx % 3 === 0 ? 'rose' : 'crimson';
       return {
         x: Math.random() * width,
         y: Math.random() * height,
         vx: (Math.random() - 0.5) * 0.14,
-        vy: -(0.12 + Math.random() * 0.28),
-        radius: 0.9 + Math.random() * 1.9,
-        alpha: 0.16 + Math.random() * 0.42,
+        vy: -(0.12 + Math.random() * 0.24),
+        radius: 1.0 + Math.random() * 1.7,
+        alpha: 0.18 + Math.random() * 0.38,
         phase: Math.random() * Math.PI * 2,
         tint,
       };
@@ -41,7 +43,7 @@ export function AmbientCanvas() {
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
@@ -50,8 +52,24 @@ export function AmbientCanvas() {
     };
 
     const handlePointerMove = (e) => {
+      if (e.pointerType === 'touch') return;
+      if (!pointer.visible) {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.visible = true;
+        if (bloomRef.current) {
+          bloomRef.current.style.opacity = '1';
+        }
+      }
       pointer.targetX = e.clientX;
       pointer.targetY = e.clientY;
+    };
+
+    const handlePointerLeave = () => {
+      pointer.visible = false;
+      if (bloomRef.current) {
+        bloomRef.current.style.opacity = '0';
+      }
     };
 
     resize();
@@ -59,56 +77,20 @@ export function AmbientCanvas() {
     const drawFrame = (time) => {
       ctx.clearRect(0, 0, width, height);
 
-      pointer.x += (pointer.targetX - pointer.x) * 0.045;
-      pointer.y += (pointer.targetY - pointer.y) * 0.045;
+      if (pointer.visible) {
+        pointer.x += (pointer.targetX - pointer.x) * 0.18;
+        pointer.y += (pointer.targetY - pointer.y) * 0.18;
 
-      const bloomRadius = Math.max(width, height) * 0.44;
-      const bloom = ctx.createRadialGradient(
-        pointer.x,
-        pointer.y,
-        0,
-        pointer.x,
-        pointer.y,
-        bloomRadius
-      );
-      bloom.addColorStop(0, 'rgba(163, 22, 33, 0.13)');
-      bloom.addColorStop(0.45, 'rgba(110, 13, 20, 0.06)');
-      bloom.addColorStop(1, 'rgba(13, 2, 4, 0)');
-      ctx.fillStyle = bloom;
-      ctx.fillRect(0, 0, width, height);
-
-      ctx.beginPath();
-      const waveBaseY = height * 0.78;
-      ctx.moveTo(0, height);
-      for (let x = 0; x <= width; x += 64) {
-        const yOffset =
-          Math.sin(x * 0.0028 + time * 0.00045) * 26 +
-          Math.cos(x * 0.0014 - time * 0.0003) * 18;
-        ctx.lineTo(x, waveBaseY + yOffset);
+        if (bloomRef.current) {
+          bloomRef.current.style.transform = `translate3d(${pointer.x}px, ${pointer.y}px, 0) translate(-50%, -50%)`;
+        }
       }
-      ctx.lineTo(width, height);
-      ctx.closePath();
-      const waveGrad = ctx.createLinearGradient(0, waveBaseY - 40, 0, height);
-      waveGrad.addColorStop(0, 'rgba(110, 13, 20, 0.07)');
-      waveGrad.addColorStop(1, 'rgba(13, 2, 4, 0)');
-      ctx.fillStyle = waveGrad;
-      ctx.fill();
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         if (!reducedMotion) {
-          p.x += p.vx + Math.sin(time * 0.0006 + p.phase) * 0.14;
+          p.x += p.vx + Math.sin(time * 0.0006 + p.phase) * 0.12;
           p.y += p.vy;
-
-          const dx = p.x - pointer.x;
-          const dy = p.y - pointer.y;
-          const distSq = dx * dx + dy * dy;
-          if (distSq < 28000 && distSq > 1) {
-            const dist = Math.sqrt(distSq);
-            const force = (1 - dist / 167) * 0.25;
-            p.x += (dx / dist) * force;
-            p.y += (dy / dist) * force;
-          }
 
           if (p.y < -12) {
             p.y = height + 12;
@@ -124,7 +106,7 @@ export function AmbientCanvas() {
         const alpha = p.alpha * flicker;
 
         if (p.tint === 'ivory') {
-          ctx.fillStyle = `rgba(247, 242, 242, ${alpha * 0.75})`;
+          ctx.fillStyle = `rgba(247, 242, 242, ${alpha * 0.72})`;
         } else if (p.tint === 'rose') {
           ctx.fillStyle = `rgba(255, 71, 87, ${alpha})`;
         } else {
@@ -152,20 +134,36 @@ export function AmbientCanvas() {
     window.addEventListener('resize', resize, { passive: true });
     if (!reducedMotion) {
       window.addEventListener('pointermove', handlePointerMove, { passive: true });
+      document.documentElement.addEventListener('mouseleave', handlePointerLeave);
     }
 
     return () => {
       if (animationFrameId) window.cancelAnimationFrame(animationFrameId);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', handlePointerMove);
+      document.documentElement.removeEventListener('mouseleave', handlePointerLeave);
     };
   }, [reducedMotion]);
 
   return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className="fixed inset-0 z-[1] pointer-events-none"
-    />
+    <>
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="fixed inset-0 z-[1] pointer-events-none"
+      />
+      {!reducedMotion && (
+        <div
+          ref={bloomRef}
+          aria-hidden="true"
+          className="fixed top-0 left-0 z-30 pointer-events-none w-[340px] h-[340px] rounded-full opacity-0 transition-opacity duration-300 will-change-transform"
+          style={{
+            transform: 'translate3d(-50vw, -50vh, 0) translate(-50%, -50%)',
+            background:
+              'radial-gradient(circle, rgba(255, 71, 87, 0.14) 0%, rgba(163, 22, 33, 0.08) 38%, rgba(110, 13, 20, 0.03) 58%, transparent 74%)',
+          }}
+        />
+      )}
+    </>
   );
 }

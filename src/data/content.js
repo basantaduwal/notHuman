@@ -1,11 +1,11 @@
 /**
  * Hero artwork configuration.
- * Points to the attached local assets in /public/assets/aistudio/.
- * To swap artwork, place new files inside /public and update `src` / `videoSrc` below.
+ * Local media files live inside /public/assets/.
+ * To swap artwork, place new files inside /public/assets/ and update `src` / `videoSrc` below.
  */
 export const HERO_ARTWORK = {
-  src: '/assets/aistudio/image_d322ef17.png',
-  videoSrc: '/assets/aistudio/Character_moving_and_petals_falling_d6cd415e_f90c321d.mp4',
+  src: '/assets/hero-poster.png',
+  videoSrc: '/assets/hero.mp4',
   alt: 'Cybernetic figure dressed in a crisp silver-white tailored suit with deep crimson roses blooming organically from the head and petals drifting against a dark crimson backdrop',
   caption: 'FIGURE_01 // TAILORED CHASSIS & ROSA RUBIGINOSA',
 };

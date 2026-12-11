@@ -38,7 +38,7 @@ export function ManifestoReveal() {
             trigger: sectionRef.current,
             start: 'top 72%',
             end: 'bottom 68%',
-            scrub: 0.6,
+            scrub: true,
           },
         }
       );
@@ -71,7 +71,7 @@ export function ManifestoReveal() {
                 return (
                   <React.Fragment key={`${word}-${index}`}>
                     <span
-                      className={`manifesto-word inline-block transition-opacity ${
+                      className={`manifesto-word inline-block ${
                         reducedMotion ? 'opacity-100' : 'opacity-20'
                       } ${
                         isEmphasized
